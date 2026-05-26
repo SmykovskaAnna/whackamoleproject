@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whack-a-Mole — Pitch</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">Whack-a-Mole</span>
+  <ul>
+    <li><a href="#idea">Idea</a></li>
+    <li><a href="#solution">Solution</a></li>
+    <li><a href="#swot">SWOT</a></li>
+    <li><a href="#team">Developer</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="section-tag">Project</div>
+  <h1>Whack-a-Mole<br>Web Game</h1>
+  <p class="subtitle">A fast-paced browser game built with React & Vite — designed to be fun, accessible, and GDPR-ready.</p>
+  <div class="badge-row">
+    <span class="badge">React 18</span>
+    <span class="badge">Vite</span>
+    <span class="badge">Storybook</span>
+    <span class="badge">JSDoc</span>
+    <span class="badge">GDPR</span>
+    <span class="badge">MIT License</span>
+  </div>
+</section>
+
+<!-- IDEA -->
+<section id="idea">
+  <div class="section-tag">01 — Idea</div>
+  <h2>What & Why</h2>
+  <p>Whack-a-Mole is a timeless arcade mechanic. The goal was to rebuild it as a modern, component-driven web app — demonstrating real-world front-end practices like state management, cookie consent, auto-generated docs, and visual component testing.</p>
+  <div class="cards" style="margin-top:2rem">
+    <div class="card">
+      <h3>Core Mechanic</h3>
+      <p>Moles pop up at random intervals. Click them to score. Miss too many and the round ends.</p>
+    </div>
+    <div class="card">
+      <h3>Timed Rounds</h3>
+      <p>30-second sessions with a live countdown — short enough to replay, long enough to feel competitive.</p>
+    </div>
+    <div class="card">
+      <h3>Score Tracking</h3>
+      <p>Real-time score display and a results screen so players can see how they performed each round.</p>
+    </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="section-tag">02 — Solution</div>
+  <h2>How It's Built</h2>
+  <p>The project follows a component-first architecture. Every UI piece is isolated, documented, and tested in Storybook before being wired into the game screens.</p>
+
+  <div class="cards" style="margin-top:2rem">
+    <div class="card">
+      <h3>Component Architecture</h3>
+      <p>Hole, Mole, Grid, Timer, ScorePanel, Button, CookieBanner — each a single-responsibility React component.</p>
+    </div>
+    <div class="card">
+      <h3>Auto-Generated Docs</h3>
+      <p>JSDoc extracts API docs into <code>/docs</code> automatically — no manual maintenance needed.</p>
+    </div>
+    <div class="card">
+      <h3>Storybook Testing</h3>
+      <p>Button (basic) and ScorePanel (complex) stories cover 3 visual states each, catching regressions early.</p>
+    </div>
+    <div class="card">
+      <h3>Vite Build</h3>
+      <p>Sub-second HMR in development; optimised production bundle with tree-shaking and code splitting.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:2.5rem">
+    <p style="margin-bottom:.5rem">Tech stack</p>
+    <div class="tech-list">
+      <span class="tech">React 18</span>
+      <span class="tech">Vite 5</span>
+      <span class="tech">JavaScript (ESM)</span>
+      <span class="tech">CSS Modules</span>
+      <span class="tech">Storybook 8</span>
+      <span class="tech">JSDoc 4</span>
+      <span class="tech">ESLint</span>
+      <span class="tech">npm</span>
+    </div>
+  </div>
+</section>
+
+<!-- SWOT -->
+<section id="swot">
+  <div class="section-tag">03 — SWOT Analysis</div>
+  <h2>Strategic Overview</h2>
+  <p>An honest look at where the project stands and where it can go next.</p>
+
+  <div class="swot-grid">
+    <div class="swot-card s">
+      <h3>Strengths</h3>
+      <ul>
+        <li>Modern React + Vite stack with fast DX</li>
+        <li>Component-first design — fully reusable</li>
+        <li>GDPR-compliant out of the box</li>
+        <li>Auto-generated documentation</li>
+        <li>Storybook for isolated visual testing</li>
+        <li>MIT-licensed, open-source</li>
+      </ul>
+    </div>
+    <div class="swot-card w">
+      <h3>Weaknesses</h3>
+      <ul>
+        <li>No backend — scores are session-only</li>
+        <li>No unit or integration tests yet</li>
+        <li>Single difficulty level</li>
+        <li>No mobile touch optimisation</li>
+        <li>Solo project — limited review bandwidth</li>
+      </ul>
+    </div>
+    <div class="swot-card o">
+      <h3>Opportunities</h3>
+      <ul>
+        <li>Add a global leaderboard via a lightweight API</li>
+        <li>Multiple difficulty modes (speed, mole count)</li>
+        <li>PWA support for offline play</li>
+        <li>Sound effects & haptic feedback on mobile</li>
+        <li>Multiplayer / turn-based mode</li>
+      </ul>
+    </div>
+    <div class="swot-card t">
+      <h3>Threats</h3>
+      <ul>
+        <li>Many similar browser game examples online</li>
+        <li>Low session retention without leaderboards</li>
+        <li>Changing GDPR/cookie regulations</li>
+        <li>Dependency updates may introduce breaking changes</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- DEVELOPER -->
+<section id="developer">
+  <div class="section-tag">04 — Developer</div>
+  <h2>Who Built This</h2>
+  <p>A solo project, with a full modern toolchain set up end-to-end.</p>
+
+  <div class="dev-card">
+    <div class="dev-info">
+      <div class="dev-name">Anna Smykovska</div>
+      <div class="dev-role">Developer</div>
+      <div class="dev-group">ЗІПЗ-23-1</div>
+    </div>
+    <div class="dev-divider"></div>
+    <div class="dev-cols">
+      <div class="dev-col">
+        <div class="dev-col-title">Responsibilities</div>
+        <ul>
+          <li>Component architecture & game logic</li>
+          <li>Cookie consent & GDPR compliance</li>
+          <li>JSDoc documentation setup</li>
+          <li>Storybook stories & deployment</li>
+        </ul>
+      </div>
+      <div class="dev-col">
+        <div class="dev-col-title">Deliverables</div>
+        <ul>
+          <li>Playable Whack-a-Mole game</li>
+          <li>Storybook component library</li>
+          <li>Auto-generated JSDoc site</li>
+          <li>Privacy Policy & License report</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Whack-a-Mole &nbsp;·&nbsp; Anna Smykovska &nbsp;·&nbsp;
+    <a href="https://github.com/AnnaSmykovska" target="_blank" rel="noopener">GitHub</a>
+  </p>
+</footer>
+
+</body>
+</html>

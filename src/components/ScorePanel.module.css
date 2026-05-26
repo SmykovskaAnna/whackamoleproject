@@ -1,0 +1,42 @@
+.panel{
+background: #ffffff;
+border-radius: 20px;
+padding: 20px;
+box-shadow: 0 12px 30px rgba(15,20,30,0.12);
+min-width: 280px;
+}
+
+.highlight{
+border: 2px solid #ffb347;
+box-shadow: 0 16px 40px rgba(255,180,80,0.3);
+}
+
+.header{
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 12px;
+}
+
+.label{
+text-transform: uppercase;
+font-size: 0.75rem;
+letter-spacing: 0.08em;
+color: #64748b;
+margin-bottom: 4px;
+}
+
+.status{
+background: #fff4e6;
+color: #7a4b00;
+padding: 10px 14px;
+border-radius: 12px;
+font-weight: 600;
+margin-bottom: 16px;
+}
+
+.actions{
+display: flex;
+gap: 10px;
+flex-wrap: wrap;
+}

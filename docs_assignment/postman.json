@@ -1,0 +1,201 @@
+{
+  "info": {
+    "name": "Whack-a-Mole Leaderboard API",
+    "description": "Postman collection for the Whack-a-Mole game leaderboard API.\nDescribes two endpoints:\n1. GET /scores — retrieve top leaderboard scores\n2. POST /scores — submit a new score after a round",
+    "_postman_id": "wam-leaderboard-v1",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/v1",
+      "type": "string",
+      "description": "Base URL of the API. Change to https://api.whackamole.example.com/v1 for production."
+    }
+  ],
+  "item": [
+    {
+      "name": "Get Top Scores",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/scores?limit=10&offset=0",
+          "host": ["{{baseUrl}}"],
+          "path": ["scores"],
+          "query": [
+            {
+              "key": "limit",
+              "value": "10",
+              "description": "Maximum number of entries to return (1–100, default 10)"
+            },
+            {
+              "key": "offset",
+              "value": "0",
+              "description": "Number of entries to skip for pagination (default 0)"
+            }
+          ]
+        },
+        "description": "Returns a paginated list of the highest scores recorded across all game sessions, sorted by score descending.\n\n**Query parameters:**\n- `limit` (optional, integer, 1–100, default 10) — how many records to return\n- `offset` (optional, integer ≥ 0, default 0) — how many records to skip\n\n**Success response (200):**\n```json\n{\n  \"total\": 3,\n  \"limit\": 10,\n  \"offset\": 0,\n  \"data\": [\n    { \"id\": \"a1b2c3\", \"playerName\": \"Anna\", \"score\": 42, \"createdAt\": \"2026-05-10T14:23:00Z\" },\n    { \"id\": \"d4e5f6\", \"playerName\": \"Player2\", \"score\": 37, \"createdAt\": \"2026-05-10T12:00:00Z\" }\n  ]\n}\n```"
+      },
+      "response": [
+        {
+          "name": "200 OK — Leaderboard returned",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": "{\n  \"total\": 3,\n  \"limit\": 10,\n  \"offset\": 0,\n  \"data\": [\n    {\n      \"id\": \"a1b2c3\",\n      \"playerName\": \"Anna\",\n      \"score\": 42,\n      \"durationSeconds\": 30,\n      \"createdAt\": \"2026-05-10T14:23:00Z\"\n    },\n    {\n      \"id\": \"d4e5f6\",\n      \"playerName\": \"Player2\",\n      \"score\": 37,\n      \"durationSeconds\": 30,\n      \"createdAt\": \"2026-05-10T12:00:00Z\"\n    },\n    {\n      \"id\": \"g7h8i9\",\n      \"playerName\": \"Guest\",\n      \"score\": 29,\n      \"durationSeconds\": 30,\n      \"createdAt\": \"2026-05-09T09:15:00Z\"\n    }\n  ]\n}",
+          "_postman_previewlanguage": "json",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/scores?limit=10&offset=0",
+              "host": ["{{baseUrl}}"],
+              "path": ["scores"],
+              "query": [
+                { "key": "limit", "value": "10" },
+                { "key": "offset", "value": "0" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "400 Bad Request — Invalid query params",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": "{\n  \"error\": \"BAD_REQUEST\",\n  \"message\": \"limit must be between 1 and 100\"\n}",
+          "_postman_previewlanguage": "json",
+          "originalRequest": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/scores?limit=999",
+              "host": ["{{baseUrl}}"],
+              "path": ["scores"],
+              "query": [
+                { "key": "limit", "value": "999" }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Submit Score",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"playerName\": \"Anna\",\n  \"score\": 42,\n  \"durationSeconds\": 30\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/scores",
+          "host": ["{{baseUrl}}"],
+          "path": ["scores"]
+        },
+        "description": "Records a new score entry after a completed game round. Called when the game timer reaches zero and the result screen is shown.\n\n**Request body fields:**\n- `playerName` (optional, string, max 30 chars) — player display name; defaults to \"Guest\" if omitted\n- `score` (required, integer ≥ 0) — number of moles hit\n- `durationSeconds` (required, integer ≥ 1) — round duration in seconds\n\n**Success response (201):**\n```json\n{\n  \"id\": \"a1b2c3\",\n  \"playerName\": \"Anna\",\n  \"score\": 42,\n  \"durationSeconds\": 30,\n  \"createdAt\": \"2026-05-11T10:00:00Z\"\n}\n```"
+      },
+      "response": [
+        {
+          "name": "201 Created — Score saved",
+          "status": "Created",
+          "code": 201,
+          "header": [
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": "{\n  \"id\": \"a1b2c3\",\n  \"playerName\": \"Anna\",\n  \"score\": 42,\n  \"durationSeconds\": 30,\n  \"createdAt\": \"2026-05-11T10:00:00Z\"\n}",
+          "_postman_previewlanguage": "json",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerName\": \"Anna\",\n  \"score\": 42,\n  \"durationSeconds\": 30\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/scores",
+              "host": ["{{baseUrl}}"],
+              "path": ["scores"]
+            }
+          }
+        },
+        {
+          "name": "400 Bad Request — Validation error",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": "{\n  \"error\": \"VALIDATION_ERROR\",\n  \"message\": \"score must be a non-negative integer\"\n}",
+          "_postman_previewlanguage": "json",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerName\": \"Anna\",\n  \"score\": -5,\n  \"durationSeconds\": 30\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/scores",
+              "host": ["{{baseUrl}}"],
+              "path": ["scores"]
+            }
+          }
+        },
+        {
+          "name": "422 Unprocessable — Implausible score",
+          "status": "Unprocessable Entity",
+          "code": 422,
+          "header": [
+            { "key": "Content-Type", "value": "application/json" }
+          ],
+          "body": "{\n  \"error\": \"IMPLAUSIBLE_SCORE\",\n  \"message\": \"Score exceeds maximum achievable value for this duration\"\n}",
+          "_postman_previewlanguage": "json",
+          "originalRequest": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"playerName\": \"Cheater\",\n  \"score\": 9999,\n  \"durationSeconds\": 30\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/scores",
+              "host": ["{{baseUrl}}"],
+              "path": ["scores"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
